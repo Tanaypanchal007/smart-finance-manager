@@ -38,7 +38,19 @@ async function getTransactions(req, res, next) {
 
         if (type) filter.type = type;
         if (category) filter.category = category;
-        if (search) filter.title = { $regex: search, $options: "i" };
+        if (search !== undefined) {
+            if (typeof search !== "string" || search.length > 100) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Search must be a string of at most 100 characters"
+                });
+            }
+
+            if (search) {
+                const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                filter.title = { $regex: escapedSearch, $options: "i" };
+            }
+        }
 
         if (startDate || endDate) {
             filter.date = {};

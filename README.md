@@ -1,6 +1,6 @@
 # Smart Finance Manager — Moneta
 
-A full-stack personal finance management application built using the MERN stack. Moneta helps users manage their income and expenses, monitor spending patterns, and set monthly category-wise budgets through a responsive dark SaaS dashboard.
+A full-stack personal finance management application built using the MERN stack. Moneta helps users manage income and expenses, monitor spending patterns, and set monthly category-wise budgets through a responsive dark SaaS dashboard.
 
 ## Features
 
@@ -39,22 +39,22 @@ A full-stack personal finance management application built using the MERN stack.
 
 ```text
 Browser (React + Vite)
-        |
-        | Axios + Bearer JWT
-        v
+       |
+       | Axios + Bearer JWT
+       v
 Express REST API
-        |
-        +-- Authentication Middleware
-        |
-        +-- Controllers
-        |      +-- Authentication
-        |      +-- Transactions
-        |      +-- Budgets
-        |
-        +-- Mongoose Models
-               |
-               v
-             MongoDB
+       |
+       +-- Authentication Middleware
+       |
+       +-- Controllers
+       |      +-- Authentication
+       |      +-- Transactions
+       |      +-- Budgets
+       |
+       +-- Mongoose Models
+              |
+              v
+            MongoDB
 ```
 
 The backend follows an MVC-style architecture. Routes handle incoming requests, controllers manage application logic, models interact with MongoDB, and middleware handles authentication and errors.
@@ -91,18 +91,13 @@ Smart_Finance_Manager/
 │   └── package.json
 │
 ├── screenshots/
-│   ├── login.png
-│   ├── dashboard.png
-│   ├── transactions.png
-│   └── budgets.png
-│
 ├── .gitignore
 └── README.md
 ```
 
 ## Requirements
 
-- Node.js 18 or newer
+- Node.js 20 LTS or newer
 - npm
 - MongoDB local instance or MongoDB Atlas
 
@@ -112,25 +107,29 @@ Smart_Finance_Manager/
 
 ```bash
 git clone https://github.com/Tanaypanchal007/smart-finance-manager.git
-cd Smart_Finance_Manager
+cd smart-finance-manager
 ```
 
-### 2. Backend setup
+### 2. Backend Setup
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file using `.env.example` as a reference:
+Create a `.env` file inside the backend directory using `.env.example` as a reference.
+
+Example configuration:
 
 ```env
 PORT=3000
-MONGO_URI=URL_OF MONGODB
+MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_long_random_secret
 JWT_EXPIRES_IN=7d
 CLIENT_URL=http://localhost:5173
 ```
+
+Add your own MongoDB connection string and a secure JWT secret.
 
 Start the backend:
 
@@ -140,9 +139,11 @@ npm run dev
 
 The backend runs at:
 
-`http://localhost:3000`
+```text
+http://localhost:3000
+```
 
-### 3. Frontend setup
+### 3. Frontend Setup
 
 Open a second terminal:
 
@@ -154,9 +155,13 @@ npm run dev
 
 Open the Vite URL displayed in the terminal, usually:
 
-`http://localhost:5173`
+```text
+http://localhost:5173
+```
 
-Optional: Configure the frontend API URL in `frontend/.env`:
+Optional frontend API configuration:
+
+Create `frontend/.env` if required by the application:
 
 ```env
 VITE_API_URL=http://localhost:3000/api
@@ -208,24 +213,38 @@ Transaction query parameters include `type`, `category`, `search`, `startDate`, 
 - Passwords are hashed using bcrypt.
 - JWT authentication protects private API routes.
 - Transaction and budget queries are scoped to the authenticated user.
+- Login and registration endpoints have request rate limiting.
+- Transaction search treats user input as literal text rather than executable regular-expression syntax.
 - Environment variables are used for sensitive configuration.
 - `.env` files must not be committed to the repository.
 
 ## AI Development Experience — Code0
 
-**Tool:** Code0
+Code0 was used as an AI development assistant during the development and security review of Smart Finance Manager.
 
-Describe your actual experience using Code0 during development. Include what you asked it to do, what it suggested, what you accepted or changed, and what you learned.
+It helped investigate potential security issues, identify relevant backend files, propose minimal fixes, and guide implementation and verification.
+
+The developer reviewed the proposed changes and used manual API checks to verify the implemented protections.
 
 ### Specific Code0 Tasks
 
-1. [Add an actual task you completed using Code0.]
-2. [Add an actual task you completed using Code0.]
-3. [Add an actual task you completed using Code0.]
-4. [Optional: Add another verified task.]
-5. [Optional: Add another verified task.]
+1. **Authentication Rate Limiting:** Used Code0 to investigate and implement request rate limiting for login and registration endpoints to reduce repeated authentication attempts.
 
-Include any limitations or errors you encountered and how you handled them.
+2. **Transaction Search Protection:** Used Code0 to identify the risk of treating user search input as regular-expression syntax and implement literal-text search handling.
+
+3. **Backend Security Review:** Used Code0 to investigate reported high-priority findings and identify the responsible backend files and potential impact.
+
+4. **Implementation Planning:** Used Code0 to create a focused implementation plan with minimal changes and manual verification steps.
+
+### Verification and Learning
+
+- Verified that repeated login requests return HTTP `429 Too Many Requests` after the configured limit.
+- Verified that repeated registration requests return HTTP `429 Too Many Requests` after the configured limit.
+- Started the backend on an alternate port (`3001`) because the default port was already occupied.
+- Confirmed that the backend health endpoint returned HTTP `200`.
+- Reviewed the transaction search implementation and its changes. Manual literal-search API checks were not completed during this review.
+
+Code0 helped accelerate code investigation and implementation, but the developer reviewed the changes and performed the available manual checks.
 
 ## Author
 
