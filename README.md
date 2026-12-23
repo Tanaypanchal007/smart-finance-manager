@@ -1,24 +1,39 @@
 # Smart Finance Manager — Moneta
 
-A full-stack personal finance application built with the MERN stack. Moneta helps users track income and expenses, review spending patterns, and set monthly category budgets through a responsive dark dashboard.
+A full-stack personal finance management application built using the MERN stack. Moneta helps users manage their income and expenses, monitor spending patterns, and set monthly category-wise budgets through a responsive dark SaaS dashboard.
 
 ## Features
 
-- JWT-based registration, login, and protected API routes.
-- Password hashing with bcrypt.
-- User-specific income and expense transactions.
-- Create, view, update, delete, search, and filter transactions.
-- Paginated transaction API.
-- Monthly dashboard summary with income, expenses, and balance.
-- Category-wise spending breakdown.
-- Monthly category budgets with spent, remaining, and percentage calculations.
-- Responsive dark SaaS-style interface.
+- User registration and login with JWT authentication.
+- Password hashing using bcrypt.
+- Protected API routes.
+- User-specific financial data.
+- Create, view, update, and delete transactions.
+- Search, filter, and paginate transactions.
+- Monthly dashboard with income, expenses, and balance summaries.
+- Category-wise expense breakdown.
+- Monthly category budgets.
+- Budget utilization, remaining balance, and percentage calculations.
+- Responsive dark-themed dashboard.
 
-## Technology
+## Technologies Used
 
-**Frontend:** React, Vite, Tailwind CSS, PostCSS, Axios, Recharts, Lucide React.
+**Frontend**
+- React
+- Vite
+- Tailwind CSS
+- PostCSS
+- Axios
+- Recharts
+- Lucide React
 
-**Backend:** Node.js, Express, MongoDB, Mongoose, JWT, bcryptjs.
+**Backend**
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Token (JWT)
+- bcryptjs
 
 ## Architecture
 
@@ -29,25 +44,28 @@ Browser (React + Vite)
         v
 Express REST API
         |
-        +-- Authentication middleware
+        +-- Authentication Middleware
         |
         +-- Controllers
-        |      +-- Auth
+        |      +-- Authentication
         |      +-- Transactions
         |      +-- Budgets
         |
-        +-- Mongoose models
+        +-- Mongoose Models
                |
                v
-           MongoDB
+             MongoDB
 ```
 
-The backend follows a simple MVC-style structure: routes direct requests to controllers, controllers interact with Mongoose models, and middleware handles authentication and errors. Every transaction and budget query is scoped to the authenticated user.
+The backend follows an MVC-style architecture. Routes handle incoming requests, controllers manage application logic, models interact with MongoDB, and middleware handles authentication and errors.
 
-## Project structure
+Financial records are associated with authenticated users.
+
+## Project Structure
 
 ```text
 Smart_Finance_Manager/
+│
 ├── backend/
 │   ├── src/
 │   │   ├── controller/
@@ -58,6 +76,7 @@ Smart_Finance_Manager/
 │   ├── .env.example
 │   ├── package.json
 │   └── server.js
+│
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
@@ -68,8 +87,15 @@ Smart_Finance_Manager/
 │   │   └── styles.css
 │   ├── index.html
 │   ├── tailwind.config.js
-│   └── postcss.config.js
+│   ├── postcss.config.js
 │   └── package.json
+│
+├── screenshots/
+│   ├── login.png
+│   ├── dashboard.png
+│   ├── transactions.png
+│   └── budgets.png
+│
 ├── .gitignore
 └── README.md
 ```
@@ -78,28 +104,33 @@ Smart_Finance_Manager/
 
 - Node.js 18 or newer
 - npm
-- MongoDB local instance or MongoDB Atlas database
+- MongoDB local instance or MongoDB Atlas
 
-## Installation and setup
+## Installation and Setup
 
-### 1. Backend
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Tanaypanchal007/smart-finance-manager.git
+cd Smart_Finance_Manager
+```
+
+### 2. Backend setup
 
 ```bash
 cd backend
 npm install
 ```
 
-Copy `.env.example` to `.env` and update the values:
+Create a `.env` file using `.env.example` as a reference:
 
 ```env
 PORT=3000
-MONGO_URI=mongodb://127.0.0.1:27017/smart_finance_manager
-JWT_SECRET=replace_this_with_a_long_random_secret
+MONGO_URI=URL_OF MONGODB
+JWT_SECRET=your_long_random_secret
 JWT_EXPIRES_IN=7d
 CLIENT_URL=http://localhost:5173
 ```
-
-Use a long, random JWT secret. Never commit `.env` to GitHub.
 
 Start the backend:
 
@@ -107,9 +138,11 @@ Start the backend:
 npm run dev
 ```
 
-The API runs at `http://localhost:3000`.
+The backend runs at:
 
-### 2. Frontend
+`http://localhost:3000`
+
+### 3. Frontend setup
 
 Open a second terminal:
 
@@ -119,50 +152,81 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL shown in the terminal, usually `http://localhost:5173`.
+Open the Vite URL displayed in the terminal, usually:
 
-Optional frontend API URL: create `frontend/.env` with:
+`http://localhost:5173`
+
+Optional: Configure the frontend API URL in `frontend/.env`:
 
 ```env
 VITE_API_URL=http://localhost:3000/api
 ```
 
-## API endpoints
+## API Endpoints
 
-All transaction and budget endpoints require:
-
-`Authorization: Bearer <token>`
+All transaction and budget endpoints require JWT authentication.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/auth/register` | Create an account |
-| POST | `/api/auth/login` | Log in |
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | User login |
 | GET | `/api/auth/me` | Get current profile |
-| GET | `/api/transactions/summary` | Current month summary |
+| GET | `/api/transactions/summary` | Monthly financial summary |
 | POST | `/api/transactions` | Create transaction |
-| GET | `/api/transactions` | List transactions (search/filter/pagination) |
-| GET | `/api/transactions/:id` | Get one transaction |
+| GET | `/api/transactions` | List transactions |
+| GET | `/api/transactions/:id` | Get transaction |
 | PATCH | `/api/transactions/:id` | Update transaction |
 | DELETE | `/api/transactions/:id` | Delete transaction |
-| POST | `/api/budgets` | Create monthly budget |
-| GET | `/api/budgets` | List budgets for a month |
+| POST | `/api/budgets` | Create budget |
+| GET | `/api/budgets` | List budgets |
 | PATCH | `/api/budgets/:id` | Update budget |
 | DELETE | `/api/budgets/:id` | Delete budget |
 | GET | `/api/health` | API health check |
 
 Transaction query parameters include `type`, `category`, `search`, `startDate`, `endDate`, `page`, and `limit`.
 
-## Screenshots and demo
+## Screenshots
 
-Add screenshots of the login screen, overview dashboard, transactions page, and budgets page here after running the application. A short screen recording can also be linked here.
+### Login
 
-## Security notes
+![Login](screenshots/Login_Page.png)
 
-- Passwords are hashed with bcrypt before storage.
-- Protected API routes verify JWTs.
-- Database queries for transactions and budgets are scoped to the authenticated user.
-- Store secrets in local environment files and do not publish them.
+### Dashboard
+
+![Dashboard](screenshots/Dashboard_3.png)
+
+### Transactions
+
+![Transactions](screenshots/Transactions_Page.png)
+
+### Budget Management
+
+![Budgets](screenshots/Budget_Page.png)
+
+## Security
+
+- Passwords are hashed using bcrypt.
+- JWT authentication protects private API routes.
+- Transaction and budget queries are scoped to the authenticated user.
+- Environment variables are used for sensitive configuration.
+- `.env` files must not be committed to the repository.
+
+## AI Development Experience — Code0
+
+**Tool:** Code0
+
+Describe your actual experience using Code0 during development. Include what you asked it to do, what it suggested, what you accepted or changed, and what you learned.
+
+### Specific Code0 Tasks
+
+1. [Add an actual task you completed using Code0.]
+2. [Add an actual task you completed using Code0.]
+3. [Add an actual task you completed using Code0.]
+4. [Optional: Add another verified task.]
+5. [Optional: Add another verified task.]
+
+Include any limitations or errors you encountered and how you handled them.
 
 ## Author
 
-Tanay Panchal
+**Tanay Panchal**
